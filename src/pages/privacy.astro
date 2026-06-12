@@ -1,0 +1,67 @@
+---
+import Layout from '../components/common/Layout.astro';
+---
+
+<Layout
+  title="개인정보처리방침 - 이미지툴"
+  description="이미지툴의 개인정보처리방침입니다. 이미지는 서버로 업로드되지 않으며 브라우저에서만 처리됩니다."
+  canonicalPath="/privacy"
+  breadcrumbs={[{ label: '홈', href: '/' }, { label: '개인정보처리방침', href: '/privacy' }]}
+>
+  <div class="page-hero">
+    <h1>개인정보처리방침</h1>
+    <p>최종 업데이트: 2026년 6월 13일</p>
+  </div>
+
+  <div style="max-width:720px;display:flex;flex-direction:column;gap:var(--spacing-xl)">
+    <section>
+      <h2>핵심 원칙</h2>
+      <div class="alert alert-success" style="margin-top:var(--spacing-md)">
+        <span>🔒</span>
+        <strong>이미지툴은 사용자의 이미지를 서버로 전송하지 않습니다. 모든 이미지 처리는 브라우저 내부에서만 이루어집니다.</strong>
+      </div>
+    </section>
+
+    <section>
+      <h2>수집하는 정보</h2>
+      <p>이미지툴은 다음 정보를 수집하지 않습니다:</p>
+      <ul style="padding-left:var(--spacing-lg);display:flex;flex-direction:column;gap:var(--spacing-xs)">
+        <li>업로드한 이미지 파일</li>
+        <li>이미지 파일명</li>
+        <li>이미지 크기, 해상도, 메타데이터</li>
+        <li>이미지 내용 및 픽셀 데이터</li>
+      </ul>
+      <p style="margin-top:var(--spacing-md)">이미지는 사용자의 브라우저 메모리에서만 처리되며, 처리 완료 또는 페이지 이탈 시 메모리에서 즉시 삭제됩니다.</p>
+    </section>
+
+    <section>
+      <h2>기술적 처리 방식</h2>
+      <p>이미지 처리는 다음 브라우저 기술을 사용합니다:</p>
+      <ul style="padding-left:var(--spacing-lg);display:flex;flex-direction:column;gap:var(--spacing-xs)">
+        <li><strong>Canvas API:</strong> 이미지 압축, 크기 변경, 형식 변환, 자르기, 회전에 사용</li>
+        <li><strong>File API:</strong> 사용자가 선택한 파일을 읽는 데 사용</li>
+        <li><strong>Blob URL:</strong> 처리된 이미지를 브라우저 내에서 임시로 표시하는 데 사용. 사용 후 즉시 해제</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>애널리틱스</h2>
+      <p>현재 이미지툴은 사용자 행동을 추적하는 애널리틱스를 사용하지 않습니다. 향후 개인정보를 침해하지 않는 방식의 익명 통계 수집이 도입될 경우 이 페이지를 업데이트하겠습니다.</p>
+    </section>
+
+    <section>
+      <h2>광고</h2>
+      <p>현재 이미지툴에는 광고가 표시되지 않습니다. 향후 Google AdSense가 도입될 경우 Google의 개인정보처리방침이 적용됩니다. 단, 이미지 데이터는 광고 시스템에 전달되지 않습니다.</p>
+    </section>
+
+    <section>
+      <h2>쿠키</h2>
+      <p>이미지툴은 사용자를 추적하는 쿠키를 사용하지 않습니다. 브라우저 기본 동작에 의한 세션 스토리지 사용은 페이지 이탈 시 자동으로 삭제됩니다.</p>
+    </section>
+
+    <section>
+      <h2>문의</h2>
+      <p>개인정보처리방침에 관한 문의는 <a href="/contact">문의하기 페이지</a>를 통해 연락해 주세요.</p>
+    </section>
+  </div>
+</Layout>

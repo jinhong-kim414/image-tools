@@ -1,0 +1,73 @@
+---
+import Layout from '../components/common/Layout.astro';
+import AdSlot from '../components/common/AdSlot.astro';
+import ImageConverter from '../components/tools/ImageConverter';
+import { getRelatedTools, getToolById } from '../data/tools';
+import ToolCard from '../components/common/ToolCard.astro';
+
+const tool = getToolById('image-convert')!;
+const related = getRelatedTools('image-convert');
+---
+
+<Layout
+  title={tool.pageTitle}
+  description={tool.description}
+  canonicalPath={tool.path}
+  breadcrumbs={[{ label: '홈', href: '/' }, { label: tool.title, href: tool.path }]}
+>
+  <div class="page-hero">
+    <h1>이미지 형식 변환</h1>
+    <p>JPG, PNG, WebP 이미지를 원하는 형식으로 변환합니다. 변환 시 화질도 조절할 수 있습니다.</p>
+  </div>
+
+  <AdSlot id="tool-before" />
+  <ImageConverter client:load />
+  <AdSlot id="tool-after" />
+
+  <section class="content-section">
+    <h2>지원 형식 비교</h2>
+    <table style="width:100%;border-collapse:collapse;font-size:0.9rem">
+      <thead>
+        <tr style="background:var(--color-bg-secondary)">
+          {['형식', '특징', '용도'].map((h) => <th style="padding:10px;text-align:left;border:1px solid var(--color-border)">{h}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {[
+          ['JPG', '작은 파일 크기, 손실 압축, 투명도 미지원', '사진, SNS, 이메일 첨부'],
+          ['PNG', '무손실 압축, 투명도 지원', '로고, 스크린샷, 투명 배경 이미지'],
+          ['WebP', '작은 파일 크기, 투명도 지원, 최신 형식', '웹사이트 이미지 최적화'],
+        ].map(([fmt, feat, use]) => (
+          <tr>
+            <td style="padding:10px;border:1px solid var(--color-border);font-weight:500">{fmt}</td>
+            <td style="padding:10px;border:1px solid var(--color-border)">{feat}</td>
+            <td style="padding:10px;border:1px solid var(--color-border);color:var(--color-text-muted)">{use}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="content-section">
+    <h2>자주 묻는 질문</h2>
+    <div class="faq-list">
+      {[
+        ['PNG를 JPG로 변환하면 투명 배경이 어떻게 되나요?', '투명 영역이 흰색으로 채워집니다. JPG는 투명도를 지원하지 않기 때문입니다.'],
+        ['WebP는 모든 브라우저에서 지원되나요?', '최신 Chrome, Firefox, Safari, Edge에서 모두 지원됩니다. 구형 IE는 지원하지 않습니다.'],
+        ['변환 시 화질이 떨어지나요?', 'PNG → PNG는 무손실입니다. JPG나 WebP로 변환하면 품질 설정에 따라 약간의 화질 손실이 있을 수 있습니다.'],
+      ].map(([q, a]) => (
+        <details class="faq-item">
+          <summary class="faq-question">{q}</summary>
+          <div class="faq-answer"><p>{a}</p></div>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="related-tools">
+      <h2>관련 도구</h2>
+      <div class="tool-grid">{related.map((t) => <ToolCard tool={t} />)}</div>
+    </section>
+  )}
+</Layout>

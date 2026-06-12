@@ -1,0 +1,58 @@
+---
+import Layout from '../components/common/Layout.astro';
+import AdSlot from '../components/common/AdSlot.astro';
+import BatchResizer from '../components/tools/BatchResizer';
+import { getRelatedTools, getToolById } from '../data/tools';
+import ToolCard from '../components/common/ToolCard.astro';
+
+const tool = getToolById('batch-resize')!;
+const related = getRelatedTools('batch-resize');
+---
+
+<Layout
+  title={tool.pageTitle}
+  description={tool.description}
+  canonicalPath={tool.path}
+  breadcrumbs={[{ label: '홈', href: '/' }, { label: tool.title, href: tool.path }]}
+>
+  <div class="page-hero">
+    <h1>이미지 일괄 크기 변경</h1>
+    <p>여러 이미지를 한 번에 같은 크기로 변경합니다. 파일별로 개별 다운로드할 수 있습니다.</p>
+  </div>
+
+  <AdSlot id="tool-before" />
+  <BatchResizer client:load />
+  <AdSlot id="tool-after" />
+
+  <section class="content-section">
+    <h2>사용 방법</h2>
+    <ol style="padding-left:var(--spacing-lg);display:flex;flex-direction:column;gap:var(--spacing-sm)">
+      <li>여러 이미지 파일을 선택합니다. (최대 20개)</li>
+      <li>목표 너비와 높이를 입력합니다. 높이를 비워두면 비율이 유지됩니다.</li>
+      <li>[일괄 크기 변경] 버튼을 클릭합니다.</li>
+      <li>각 파일을 개별로 다운로드하거나 전체 다운로드합니다.</li>
+    </ol>
+  </section>
+
+  <section class="content-section">
+    <h2>자주 묻는 질문</h2>
+    <div class="faq-list">
+      {[
+        ['한 번에 몇 개까지 처리할 수 있나요?', '최대 20개까지 처리할 수 있습니다.'],
+        ['파일마다 다른 크기로 변경할 수 있나요?', '일괄 처리는 모든 파일에 동일한 크기를 적용합니다. 파일별로 다른 크기가 필요하면 이미지 크기 변경 도구를 사용하세요.'],
+      ].map(([q, a]) => (
+        <details class="faq-item">
+          <summary class="faq-question">{q}</summary>
+          <div class="faq-answer"><p>{a}</p></div>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="related-tools">
+      <h2>관련 도구</h2>
+      <div class="tool-grid">{related.map((t) => <ToolCard tool={t} />)}</div>
+    </section>
+  )}
+</Layout>

@@ -1,0 +1,14 @@
+---
+interface Props {
+  id: string;
+  label?: string;
+}
+
+const { id, label = '광고' } = Astro.props;
+---
+
+<!-- Ad slot placeholder — replace with real ad tag after AdSense approval -->
+<div class="ad-slot" data-slot-id={id} aria-label="광고 영역" role="complementary">
+  <span>{label}</span>
+  <span style="font-size:0.7rem; opacity:0.6">광고 자리</span>
+</div>

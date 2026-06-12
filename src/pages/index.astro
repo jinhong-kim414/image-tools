@@ -1,0 +1,61 @@
+---
+import Layout from '../components/common/Layout.astro';
+import ToolCard from '../components/common/ToolCard.astro';
+import AdSlot from '../components/common/AdSlot.astro';
+import { TOOLS } from '../data/tools';
+
+const basicTools = TOOLS.filter((t) => t.category === 'basic');
+const batchTools = TOOLS.filter((t) => t.category === 'batch');
+---
+
+<Layout
+  title="이미지툴 - 무료 온라인 이미지 압축·크기 변경·형식 변환"
+  description="JPG, PNG, WebP 이미지를 브라우저에서 직접 처리합니다. 압축, 크기 변경, 형식 변환, 자르기, 회전, 메타데이터 제거, 일괄 처리. 회원가입 없이 무료로 사용하세요."
+  canonicalPath="/"
+>
+  <section class="page-hero" style="text-align:center;padding-block:var(--spacing-2xl)">
+    <h1>무료 온라인 이미지 도구</h1>
+    <p style="font-size:1.05rem;max-width:560px;margin-inline:auto;margin-top:var(--spacing-sm)">
+      이미지는 브라우저에서만 처리됩니다. 서버로 업로드되지 않아 개인정보가 안전합니다.
+    </p>
+    <div style="display:flex;justify-content:center;gap:var(--spacing-md);margin-top:var(--spacing-lg);flex-wrap:wrap">
+      <span style="display:flex;align-items:center;gap:6px;font-size:0.9rem;color:var(--color-text-muted)">✓ 회원가입 불필요</span>
+      <span style="display:flex;align-items:center;gap:6px;font-size:0.9rem;color:var(--color-text-muted)">✓ 서버 업로드 없음</span>
+      <span style="display:flex;align-items:center;gap:6px;font-size:0.9rem;color:var(--color-text-muted)">✓ 모바일 지원</span>
+      <span style="display:flex;align-items:center;gap:6px;font-size:0.9rem;color:var(--color-text-muted)">✓ 완전 무료</span>
+    </div>
+  </section>
+
+  <section class="content-section" aria-labelledby="basic-heading">
+    <h2 id="basic-heading">기본 도구</h2>
+    <div class="tool-grid">
+      {basicTools.map((tool) => <ToolCard tool={tool} />)}
+    </div>
+  </section>
+
+  <AdSlot id="home-after-grid" />
+
+  <section class="content-section" aria-labelledby="batch-heading">
+    <h2 id="batch-heading">일괄 처리</h2>
+    <div class="tool-grid">
+      {batchTools.map((tool) => <ToolCard tool={tool} />)}
+    </div>
+  </section>
+
+  <section class="content-section" style="background:var(--color-bg-secondary);border-radius:var(--radius-lg);padding:var(--spacing-xl)">
+    <h2>왜 이미지툴을 사용하나요?</h2>
+    <ul style="list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--spacing-md);margin-top:var(--spacing-md)">
+      {[
+        ['🔒 완전한 개인정보 보호', '이미지가 서버로 전송되지 않습니다.'],
+        ['⚡ 빠른 처리 속도', '브라우저에서 직접 처리하여 빠릅니다.'],
+        ['📱 모바일 친화적', '스마트폰에서도 편하게 사용 가능합니다.'],
+        ['🆓 완전 무료', '회원가입 없이 모든 기능을 무료로 사용하세요.'],
+      ].map(([title, desc]) => (
+        <li style="padding:var(--spacing-md);background:var(--color-bg);border-radius:var(--radius-md);border:1px solid var(--color-border)">
+          <strong style="display:block;margin-bottom:4px">{title}</strong>
+          <span style="font-size:0.875rem;color:var(--color-text-muted)">{desc}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Layout>

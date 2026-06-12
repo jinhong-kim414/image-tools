@@ -1,0 +1,74 @@
+---
+import Layout from '../components/common/Layout.astro';
+import AdSlot from '../components/common/AdSlot.astro';
+import BatchRenamer from '../components/tools/BatchRenamer';
+import { getRelatedTools, getToolById } from '../data/tools';
+import ToolCard from '../components/common/ToolCard.astro';
+
+const tool = getToolById('batch-rename')!;
+const related = getRelatedTools('batch-rename');
+---
+
+<Layout
+  title={tool.pageTitle}
+  description={tool.description}
+  canonicalPath={tool.path}
+  breadcrumbs={[{ label: '홈', href: '/' }, { label: tool.title, href: tool.path }]}
+>
+  <div class="page-hero">
+    <h1>이미지 파일명 일괄 변경</h1>
+    <p>여러 이미지 파일의 이름을 패턴으로 한 번에 바꿉니다.</p>
+  </div>
+
+  <AdSlot id="tool-before" />
+  <BatchRenamer client:load />
+  <AdSlot id="tool-after" />
+
+  <section class="content-section">
+    <h2>패턴 변수 안내</h2>
+    <table style="width:100%;border-collapse:collapse;font-size:0.9rem">
+      <thead>
+        <tr style="background:var(--color-bg-secondary)">
+          {['변수', '설명', '예시'].map((h) => <th style="padding:10px;text-align:left;border:1px solid var(--color-border)">{h}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {[
+          ['{name}', '원본 파일명 (확장자 제외)', 'photo'],
+          ['{n}', '세 자리 순서 번호', '001, 002, ...'],
+          ['{index}', '순서 번호', '1, 2, ...'],
+          ['{date}', '처리 날짜 (YYYYMMDD)', '20260613'],
+        ].map(([v, d, e]) => (
+          <tr>
+            <td style="padding:10px;border:1px solid var(--color-border);font-family:var(--font-mono);font-size:0.85rem">{v}</td>
+            <td style="padding:10px;border:1px solid var(--color-border)">{d}</td>
+            <td style="padding:10px;border:1px solid var(--color-border);color:var(--color-text-muted)">{e}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p style="margin-top:var(--spacing-md);font-size:0.85rem;color:var(--color-text-muted)">예: 패턴 <code style="font-family:var(--font-mono)">product_{'{n}'}</code> → product_001.jpg, product_002.jpg, ...</p>
+  </section>
+
+  <section class="content-section">
+    <h2>자주 묻는 질문</h2>
+    <div class="faq-list">
+      {[
+        ['파일 내용이 변경되나요?', '아니오. 파일명만 변경되며 이미지 내용은 그대로입니다.'],
+        ['확장자도 변경되나요?', '아니오. 확장자는 원본 그대로 유지됩니다. 패턴에 확장자를 포함하지 마세요.'],
+      ].map(([q, a]) => (
+        <details class="faq-item">
+          <summary class="faq-question">{q}</summary>
+          <div class="faq-answer"><p>{a}</p></div>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="related-tools">
+      <h2>관련 도구</h2>
+      <div class="tool-grid">{related.map((t) => <ToolCard tool={t} />)}</div>
+    </section>
+  )}
+</Layout>

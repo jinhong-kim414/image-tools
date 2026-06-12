@@ -1,0 +1,31 @@
+---
+const currentPath = Astro.url.pathname;
+
+const nav = [
+  { label: '도구 모음', href: '/' },
+  { label: '사용 가이드', href: '/guides' },
+  { label: '사이트 소개', href: '/about' },
+];
+---
+
+<header class="site-header">
+  <div class="container">
+    <a href="/" class="site-logo" aria-label="이미지툴 홈으로">이미지툴</a>
+    <nav aria-label="주 메뉴">
+      <ul class="site-nav">
+        {
+          nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={currentPath === item.href ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>

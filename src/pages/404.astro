@@ -1,0 +1,31 @@
+---
+import Layout from '../components/common/Layout.astro';
+import { TOOLS } from '../data/tools';
+---
+
+<Layout
+  title="페이지를 찾을 수 없습니다 - 이미지툴"
+  description="요청하신 페이지를 찾을 수 없습니다."
+  noindex={true}
+>
+  <div style="text-align:center;padding-block:var(--spacing-2xl)">
+    <p style="font-size:4rem;line-height:1;margin-bottom:var(--spacing-md)">404</p>
+    <h1 style="margin-bottom:var(--spacing-md)">페이지를 찾을 수 없습니다</h1>
+    <p style="color:var(--color-text-muted);margin-bottom:var(--spacing-xl)">
+      요청하신 주소의 페이지가 존재하지 않거나 이동되었습니다.
+    </p>
+    <a href="/" class="btn btn-primary btn-lg">홈으로 돌아가기</a>
+  </div>
+
+  <section style="margin-top:var(--spacing-2xl)">
+    <h2 style="text-align:center;margin-bottom:var(--spacing-lg)">이런 도구는 어떠세요?</h2>
+    <div class="tool-grid">
+      {TOOLS.slice(0, 4).map((tool) => (
+        <a href={tool.path} class="tool-card">
+          <span class="tool-card-title">{tool.title}</span>
+          <span class="tool-card-desc">{tool.shortDescription}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Layout>

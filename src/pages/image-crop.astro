@@ -1,0 +1,57 @@
+---
+import Layout from '../components/common/Layout.astro';
+import AdSlot from '../components/common/AdSlot.astro';
+import ImageCropper from '../components/tools/ImageCropper';
+import { getRelatedTools, getToolById } from '../data/tools';
+import ToolCard from '../components/common/ToolCard.astro';
+
+const tool = getToolById('image-crop')!;
+const related = getRelatedTools('image-crop');
+---
+
+<Layout
+  title={tool.pageTitle}
+  description={tool.description}
+  canonicalPath={tool.path}
+  breadcrumbs={[{ label: '홈', href: '/' }, { label: tool.title, href: tool.path }]}
+>
+  <div class="page-hero">
+    <h1>이미지 자르기</h1>
+    <p>이미지의 원하는 영역만 잘라냅니다. 좌표 입력으로 정확하게 자를 수 있습니다.</p>
+  </div>
+
+  <AdSlot id="tool-before" />
+  <ImageCropper client:load />
+  <AdSlot id="tool-after" />
+
+  <section class="content-section">
+    <h2>사용 방법</h2>
+    <ol style="padding-left:var(--spacing-lg);display:flex;flex-direction:column;gap:var(--spacing-sm)">
+      <li>이미지 파일을 선택합니다.</li>
+      <li>잘라낼 영역의 시작점 좌표 (X, Y)와 너비, 높이를 픽셀 단위로 입력합니다.</li>
+      <li>[자르기] 버튼을 클릭하고 결과를 다운로드합니다.</li>
+    </ol>
+  </section>
+
+  <section class="content-section">
+    <h2>자주 묻는 질문</h2>
+    <div class="faq-list">
+      {[
+        ['좌표는 어디서 시작하나요?', '이미지의 왼쪽 상단이 (0, 0)입니다. X는 오른쪽, Y는 아래쪽으로 증가합니다.'],
+        ['이미지 범위를 초과하면 어떻게 되나요?', '이미지 범위를 벗어나는 영역은 자동으로 이미지 경계로 제한됩니다.'],
+      ].map(([q, a]) => (
+        <details class="faq-item">
+          <summary class="faq-question">{q}</summary>
+          <div class="faq-answer"><p>{a}</p></div>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="related-tools">
+      <h2>관련 도구</h2>
+      <div class="tool-grid">{related.map((t) => <ToolCard tool={t} />)}</div>
+    </section>
+  )}
+</Layout>

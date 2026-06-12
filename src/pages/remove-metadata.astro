@@ -1,0 +1,58 @@
+---
+import Layout from '../components/common/Layout.astro';
+import AdSlot from '../components/common/AdSlot.astro';
+import MetadataRemover from '../components/tools/MetadataRemover';
+import { getRelatedTools, getToolById } from '../data/tools';
+import ToolCard from '../components/common/ToolCard.astro';
+
+const tool = getToolById('remove-metadata')!;
+const related = getRelatedTools('remove-metadata');
+---
+
+<Layout
+  title={tool.pageTitle}
+  description={tool.description}
+  canonicalPath={tool.path}
+  breadcrumbs={[{ label: '홈', href: '/' }, { label: tool.title, href: tool.path }]}
+>
+  <div class="page-hero">
+    <h1>이미지 메타데이터 제거</h1>
+    <p>이미지에 숨겨진 GPS 위치, 촬영 날짜, 카메라 정보 등 EXIF 데이터를 완전히 제거합니다.</p>
+  </div>
+
+  <AdSlot id="tool-before" />
+  <MetadataRemover client:load />
+  <AdSlot id="tool-after" />
+
+  <section class="content-section">
+    <h2>제거되는 정보</h2>
+    <ul style="padding-left:var(--spacing-lg);display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--spacing-sm)">
+      {['GPS 위치 정보', '촬영 날짜와 시간', '카메라 제조사 및 모델', '렌즈 정보', '노출 설정 (ISO, 셔터스피드)', '저작권 정보', '편집 소프트웨어 정보', '이미지 방향 정보'].map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="content-section">
+    <h2>자주 묻는 질문</h2>
+    <div class="faq-list">
+      {[
+        ['메타데이터 제거 후 이미지 화질이 달라지나요?', '화질에는 영향이 없습니다. 메타데이터는 이미지 픽셀 데이터와 별개로 저장됩니다.'],
+        ['모든 메타데이터가 제거되나요?', '네. Canvas API를 통해 재렌더링하므로 EXIF, IPTC, XMP 등 모든 메타데이터가 제거됩니다.'],
+        ['왜 SNS에 올리기 전에 메타데이터를 제거해야 하나요?', '스마트폰으로 찍은 사진에는 GPS 위치가 포함될 수 있습니다. SNS에 업로드하기 전에 제거하면 프라이버시를 보호할 수 있습니다.'],
+      ].map(([q, a]) => (
+        <details class="faq-item">
+          <summary class="faq-question">{q}</summary>
+          <div class="faq-answer"><p>{a}</p></div>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="related-tools">
+      <h2>관련 도구</h2>
+      <div class="tool-grid">{related.map((t) => <ToolCard tool={t} />)}</div>
+    </section>
+  )}
+</Layout>

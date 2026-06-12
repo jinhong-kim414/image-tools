@@ -1,0 +1,41 @@
+---
+import Layout from '../../components/common/Layout.astro';
+import ToolCard from '../../components/common/ToolCard.astro';
+import { TOOLS } from '../../data/tools';
+---
+
+<Layout
+  title="이미지 도구 사용 가이드 - 이미지툴"
+  description="이미지 압축, 크기 변경, 형식 변환 등 각 도구의 사용 방법을 안내합니다. 단계별 사용 가이드와 예시를 확인하세요."
+  canonicalPath="/guides"
+  breadcrumbs={[{ label: '홈', href: '/' }, { label: '사용 가이드', href: '/guides' }]}
+>
+  <div class="page-hero">
+    <h1>사용 가이드</h1>
+    <p>각 도구의 상세 사용 방법을 확인하세요.</p>
+  </div>
+
+  <section class="content-section">
+    <h2>도구별 가이드</h2>
+    <div class="tool-grid">
+      {TOOLS.map((tool) => <ToolCard tool={tool} />)}
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>자주 묻는 질문</h2>
+    <div class="faq-list">
+      {[
+        ['이미지는 어디서 처리되나요?', '모든 이미지는 브라우저 내부에서만 처리됩니다. 서버로 업로드되지 않으며 인터넷 연결 없이도 사용할 수 있습니다.'],
+        ['어떤 파일 형식을 지원하나요?', 'JPG (JPEG), PNG, WebP 형식을 지원합니다. GIF, BMP, TIFF는 현재 지원하지 않습니다.'],
+        ['파일 크기 제한이 있나요?', '파일 하나당 최대 20MB까지 지원합니다. 일괄 처리는 최대 20개 파일까지 가능합니다.'],
+        ['처리 결과가 저장되나요?', '처리된 이미지는 임시로만 메모리에 유지되며, 다운로드하거나 페이지를 벗어나면 완전히 삭제됩니다.'],
+      ].map(([q, a]) => (
+        <details class="faq-item">
+          <summary class="faq-question">{q}</summary>
+          <div class="faq-answer"><p>{a}</p></div>
+        </details>
+      ))}
+    </div>
+  </section>
+</Layout>
