@@ -2,6 +2,8 @@
 import Header from './Header.astro';
 import Footer from './Footer.astro';
 import Breadcrumb from './Breadcrumb.astro';
+import '../../styles/global.css';
+import '../../styles/tools.css';
 
 interface BreadcrumbItem {
   label: string;
@@ -48,9 +50,6 @@ const fullOgImage = ogImage ? `${site}${ogImage}` : `${site}/og-default.png`;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={fullOgImage} />
 
-    <!-- Styles -->
-    <link rel="stylesheet" href="/styles/global.css" />
-    <link rel="stylesheet" href="/styles/tools.css" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <!-- Breadcrumb JSON-LD -->

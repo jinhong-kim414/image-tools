@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Changed
+- Refined the MVP UI with brighter page styling, clearer tool cards, responsive shared tool controls, and a clearer upload-to-download flow.
+
 ### Added
 - Initial project scaffold
 - AGENTS.md, PROJECT_SPEC.md, ARCHITECTURE.md, ROADMAP.md

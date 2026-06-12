@@ -87,10 +87,12 @@ export default function FileDropzone({
         aria-hidden="true"
       />
       <span class="dropzone__icon" aria-hidden="true">
-        📁
+        +
       </span>
       <span class="dropzone__label">파일을 끌어다 놓거나 클릭하여 선택</span>
-      <span class="dropzone__hint">JPG, PNG, WebP · 최대 {formatFileSize(20 * 1024 * 1024)}</span>
+      <span class="dropzone__hint">
+        JPG, PNG, WebP · 최대 {formatFileSize(20 * 1024 * 1024)} · 브라우저에서만 처리
+      </span>
     </div>
   );
 }

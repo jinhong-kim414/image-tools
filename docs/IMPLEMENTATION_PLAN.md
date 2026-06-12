@@ -101,9 +101,17 @@ Working Astro project with all configuration, shared components, and 3 core tool
 
 - Guide articles for each tool
 - Korean SNS/document size presets UI
-- Mobile layout review and fixes
+- MVP UI refresh for the home page, shared tool flow, and mobile layout
 - Performance profiling (bundle size, LCP)
 - Accessibility audit (keyboard nav, ARIA)
+
+### Current Task: MVP UI Refresh
+
+Expected behavior:
+- Keep existing routes, SEO metadata, ad slots, and browser-only image processing unchanged.
+- Present a brighter free-tool UI with a 1200px content width, white cards, a single blue accent, consistent spacing, and 44px minimum controls.
+- Make the upload -> option setup -> processing -> result -> download flow visually clear across shared tool components.
+- Prevent mobile horizontal overflow and keep buttons, inputs, previews, and file rows usable on small screens.
 
 ## Phase 3 — AdSense and Growth
 

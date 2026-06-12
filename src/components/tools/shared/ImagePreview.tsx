@@ -25,20 +25,23 @@ export default function ImagePreview({
 
   return (
     <div class="result-panel">
-      <div class="size-comparison" aria-live="polite">
-        <span class="size-comparison__original">{formatFileSize(originalFile.size)}</span>
-        <span class="size-comparison__arrow">→</span>
-        <span class={`size-comparison__result${isBigger ? ' size-comparison__bigger' : ''}`}>
-          {formatFileSize(resultBlob.size)}
-        </span>
-        {!isBigger && savedPercent > 0 && (
-          <span class="size-comparison__percent">-{savedPercent}%</span>
-        )}
-        {isBigger && (
-          <span class="size-comparison__percent" style="background:var(--color-warning-bg);color:var(--color-warning)">
-            +{Math.abs(savedPercent)}%
+      <div class="result-summary">
+        <span class="result-summary__title">처리가 완료되었습니다</span>
+        <div class="size-comparison" aria-live="polite">
+          <span class="size-comparison__original">{formatFileSize(originalFile.size)}</span>
+          <span class="size-comparison__arrow">→</span>
+          <span class={`size-comparison__result${isBigger ? ' size-comparison__bigger' : ''}`}>
+            {formatFileSize(resultBlob.size)}
           </span>
-        )}
+          {!isBigger && savedPercent > 0 && (
+            <span class="size-comparison__percent">-{savedPercent}%</span>
+          )}
+          {isBigger && (
+            <span class="size-comparison__percent" style="background:var(--color-warning-bg);color:var(--color-warning)">
+              +{Math.abs(savedPercent)}%
+            </span>
+          )}
+        </div>
       </div>
 
       <div class="preview-pair">
@@ -61,7 +64,7 @@ export default function ImagePreview({
         </button>
       </div>
 
-      <p style="font-size:0.8rem;color:var(--color-text-muted)">
+      <p style="font-size:0.8rem;color:var(--color-text-muted);overflow-wrap:anywhere">
         저장 파일명: <code style="font-family:var(--font-mono)">{resultFilename}</code>
       </p>
     </div>
